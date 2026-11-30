@@ -20,7 +20,7 @@ import java.util.List;
 /** Flujo de contacto: /api/v1/contacto */
 @RestController
 @RequestMapping("/api/v1/contacto")
-@Tag(name = "Contacto", description = "Formulario de contacto. Enviar es público; leer mensajes requiere rol ADMIN o VENDEDOR")
+@Tag(name = "Contacto", description = "Formulario de contacto. Enviar es público; leer mensajes requiere rol ADMIN")
 public class ContactoController {
 
     private final ContactoService servicio;
@@ -36,14 +36,14 @@ public class ContactoController {
         return ResponseEntity.status(HttpStatus.CREATED).body(servicio.crear(datos));
     }
 
-    // GET: ver los mensajes recibidos (restringido a admin/vendedor por SecurityConfig)
-    @Operation(summary = "Listar mensajes recibidos", description = "Requiere token con rol ADMIN o VENDEDOR")
+    // GET: ver los mensajes recibidos (restringido a admin por SecurityConfig)
+    @Operation(summary = "Listar mensajes recibidos", description = "Requiere token con rol ADMIN")
     @GetMapping
     public List<MensajeContacto> listar() {
         return servicio.listar();
     }
 
-    @Operation(summary = "Obtener un mensaje por id", description = "Requiere token con rol ADMIN o VENDEDOR")
+    @Operation(summary = "Obtener un mensaje por id", description = "Requiere token con rol ADMIN")
     @GetMapping("/{id}")
     public MensajeContacto obtener(@PathVariable Long id) {
         return servicio.obtener(id);

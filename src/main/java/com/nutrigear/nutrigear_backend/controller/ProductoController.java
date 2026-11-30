@@ -25,7 +25,7 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("/api/v1/productos")
-@Tag(name = "Productos", description = "CRUD del catálogo de NutriGear. Lectura pública; crear, editar y eliminar requieren rol ADMIN o VENDEDOR")
+@Tag(name = "Productos", description = "CRUD del catálogo de NutriGear. Lectura pública; crear, editar y eliminar requieren rol ADMIN")
 public class ProductoController {
 
     private final ProductoService servicio;
@@ -50,7 +50,7 @@ public class ProductoController {
     }
 
     // POST /api/v1/productos -> crea (@Valid ejecuta las validaciones de la entidad). Responde 201 Created
-    @Operation(summary = "Crear un producto", description = "Requiere token con rol ADMIN o VENDEDOR")
+    @Operation(summary = "Crear un producto", description = "Requiere token con rol ADMIN")
     @PostMapping
     public ResponseEntity<Producto> crear(@Valid @RequestBody Producto producto) {
         Producto creado = servicio.crear(producto);
@@ -58,14 +58,14 @@ public class ProductoController {
     }
 
     // PUT /api/v1/productos/3 -> reemplaza los datos del producto 3
-    @Operation(summary = "Actualizar un producto", description = "Requiere token con rol ADMIN o VENDEDOR")
+    @Operation(summary = "Actualizar un producto", description = "Requiere token con rol ADMIN")
     @PutMapping("/{id}")
     public Producto actualizar(@PathVariable Long id, @Valid @RequestBody Producto producto) {
         return servicio.actualizar(id, producto);
     }
 
     // DELETE /api/v1/productos/3 -> elimina. Responde 204 No Content (sin cuerpo)
-    @Operation(summary = "Eliminar un producto", description = "Requiere token con rol ADMIN o VENDEDOR")
+    @Operation(summary = "Eliminar un producto", description = "Requiere token con rol ADMIN")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> eliminar(@PathVariable Long id) {
         servicio.eliminar(id);

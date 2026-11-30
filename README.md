@@ -43,6 +43,10 @@ Requisitos: JDK 21 (o superior).
 | POST | `/api/v1/contacto` | Público | Envía un mensaje de contacto |
 | GET | `/api/v1/contacto` | ADMIN | Lista los mensajes |
 | GET | `/api/v1/contacto/{id}` | ADMIN | Detalle de un mensaje |
+| POST | `/api/v1/boletas` | CLIENTE | Realiza una compra (descuenta stock, genera la boleta) |
+| GET | `/api/v1/boletas/mis-compras` | CLIENTE | Boletas del cliente autenticado |
+| GET | `/api/v1/boletas` | ADMIN, VENDEDOR | Lista todas las boletas |
+| GET | `/api/v1/boletas/{id}` | Autenticado | Detalle (el cliente solo ve las suyas) |
 | GET | `/api/v1/usuarios` | ADMIN | Lista usuarios |
 | GET | `/api/v1/usuarios/{id}` | ADMIN | Detalle de un usuario |
 | POST | `/api/v1/usuarios` | ADMIN | Crea un usuario con el rol indicado |
@@ -53,8 +57,8 @@ Requisitos: JDK 21 (o superior).
 | Rol | Permisos |
 |---|---|
 | ADMIN | Acceso total |
-| VENDEDOR | Solo consulta: productos y (próximamente) órdenes |
-| CLIENTE | Tienda: ver productos y comprar |
+| VENDEDOR | Solo consulta: productos y boletas (órdenes) |
+| CLIENTE | Tienda: ver productos, comprar y ver sus boletas |
 
 ## Autenticación
 1. `POST /api/v1/auth/login` con `{"email": "...", "password": "..."}` devuelve un `token`.
@@ -77,4 +81,4 @@ src/main/java/com/nutrigear/nutrigear_backend/
 ## Próximos pasos
 - Migrar la base de datos de H2 a Supabase (PostgreSQL) con variables de entorno.
 - Integrar el frontend React con la API (`fetch` + JWT en `localStorage`).
-- Compra (órdenes/boletas) y consulta de órdenes para VENDEDOR.
+- Entidad Categoria (hoy la categoría es un texto del producto).

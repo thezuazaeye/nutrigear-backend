@@ -54,9 +54,11 @@ public class SecurityConfig {
                         .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/productos/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/contacto").permitAll()
-                        // Solo admin o vendedor: crear/editar/eliminar productos y leer los mensajes
-                        .requestMatchers("/api/v1/productos/**").hasAnyRole("ADMIN", "VENDEDOR")
-                        .requestMatchers("/api/v1/contacto/**").hasAnyRole("ADMIN", "VENDEDOR")
+                        // Solo ADMIN: crear/editar/eliminar productos, leer mensajes y gestionar usuarios.
+                        // (El VENDEDOR solo consulta: productos por la ruta pública GET y, más adelante, órdenes.)
+                        .requestMatchers("/api/v1/productos/**").hasRole("ADMIN")
+                        .requestMatchers("/api/v1/contacto/**").hasRole("ADMIN")
+                        .requestMatchers("/api/v1/usuarios/**").hasRole("ADMIN")
                         // Cualquier otra ruta exige token válido
                         .anyRequest().authenticated())
                 .exceptionHandling(ex -> ex

@@ -37,12 +37,24 @@ Requisitos: JDK 21 (o superior).
 | POST | `/api/v1/auth/login` | Público | Devuelve el JWT |
 | GET | `/api/v1/productos` | Público | Lista productos (`?categoria=`) |
 | GET | `/api/v1/productos/{id}` | Público | Detalle de un producto |
-| POST | `/api/v1/productos` | ADMIN, VENDEDOR | Crea un producto |
-| PUT | `/api/v1/productos/{id}` | ADMIN, VENDEDOR | Actualiza un producto |
-| DELETE | `/api/v1/productos/{id}` | ADMIN, VENDEDOR | Elimina un producto |
+| POST | `/api/v1/productos` | ADMIN | Crea un producto |
+| PUT | `/api/v1/productos/{id}` | ADMIN | Actualiza un producto |
+| DELETE | `/api/v1/productos/{id}` | ADMIN | Elimina un producto |
 | POST | `/api/v1/contacto` | Público | Envía un mensaje de contacto |
-| GET | `/api/v1/contacto` | ADMIN, VENDEDOR | Lista los mensajes |
-| GET | `/api/v1/contacto/{id}` | ADMIN, VENDEDOR | Detalle de un mensaje |
+| GET | `/api/v1/contacto` | ADMIN | Lista los mensajes |
+| GET | `/api/v1/contacto/{id}` | ADMIN | Detalle de un mensaje |
+| GET | `/api/v1/usuarios` | ADMIN | Lista usuarios |
+| GET | `/api/v1/usuarios/{id}` | ADMIN | Detalle de un usuario |
+| POST | `/api/v1/usuarios` | ADMIN | Crea un usuario con el rol indicado |
+| PUT | `/api/v1/usuarios/{id}` | ADMIN | Actualiza un usuario (clave opcional) |
+| DELETE | `/api/v1/usuarios/{id}` | ADMIN | Elimina un usuario (no a sí mismo) |
+
+## Roles
+| Rol | Permisos |
+|---|---|
+| ADMIN | Acceso total |
+| VENDEDOR | Solo consulta: productos y (próximamente) órdenes |
+| CLIENTE | Tienda: ver productos y comprar |
 
 ## Autenticación
 1. `POST /api/v1/auth/login` con `{"email": "...", "password": "..."}` devuelve un `token`.
@@ -65,4 +77,4 @@ src/main/java/com/nutrigear/nutrigear_backend/
 ## Próximos pasos
 - Migrar la base de datos de H2 a Supabase (PostgreSQL) con variables de entorno.
 - Integrar el frontend React con la API (`fetch` + JWT en `localStorage`).
-- Carrito/compra y CRUD de usuarios.
+- Compra (órdenes/boletas) y consulta de órdenes para VENDEDOR.

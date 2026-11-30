@@ -59,6 +59,11 @@ public class SecurityConfig {
                         .requestMatchers("/api/v1/productos/**").hasRole("ADMIN")
                         .requestMatchers("/api/v1/contacto/**").hasRole("ADMIN")
                         .requestMatchers("/api/v1/usuarios/**").hasRole("ADMIN")
+                        // Boletas (compras): el CLIENTE compra y ve las suyas; ADMIN y VENDEDOR ven todas.
+                        // GET /boletas/{id} cae en "anyRequest().authenticated()": el servicio revisa de quién es.
+                        .requestMatchers(HttpMethod.POST, "/api/v1/boletas").hasRole("CLIENTE")
+                        .requestMatchers(HttpMethod.GET, "/api/v1/boletas/mis-compras").hasRole("CLIENTE")
+                        .requestMatchers(HttpMethod.GET, "/api/v1/boletas").hasAnyRole("ADMIN", "VENDEDOR")
                         // Cualquier otra ruta exige token válido
                         .anyRequest().authenticated())
                 .exceptionHandling(ex -> ex

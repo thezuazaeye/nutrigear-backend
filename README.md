@@ -60,6 +60,14 @@ Requisitos: JDK 21 (o superior).
 | VENDEDOR | Solo consulta: productos y boletas (órdenes) |
 | CLIENTE | Tienda: ver productos, comprar y ver sus boletas |
 
+## Colección de Postman
+La colección `postman/NutriGear_API.postman_collection.json` incluye todos los endpoints, organizados por rol (público, administrador, cliente, vendedor), con pruebas automáticas de estado y reglas de seguridad.
+
+1. Enciende el backend (`./mvnw spring-boot:run`): la colección usa `http://localhost:8080` (variable `baseUrl`).
+2. En Postman: **Import** → selecciona el archivo.
+3. Ejecuta **Run collection** sobre un backend recién iniciado (los datos de H2 se reinician en cada arranque).
+4. Cada login guarda el token JWT en la variable `token` y las demás peticiones lo envían como Bearer Token.
+
 ## Autenticación
 1. `POST /api/v1/auth/login` con `{"email": "...", "password": "..."}` devuelve un `token`.
 2. Las rutas protegidas reciben el header `Authorization: Bearer <token>`.
